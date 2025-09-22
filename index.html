@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hochzeits-Tischfinder</title>
+  <style>
+    body {
+      font-family: "Georgia", serif;
+      background: #fdfdfd;
+      text-align: center;
+      padding: 50px;
+      color: #333;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #a52a2a;
+    }
+    input {
+      padding: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #a52a2a;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #8b0000;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>Willkommen zur Hochzeit 💍</h1>
+  <p>Bitte gib deinen Namen ein, um deinen Tisch zu finden:</p>
+
+  <input type="text" id="nameInput" placeholder="Dein Name">
+  <button onclick="findTable()">Tisch finden</button>
+
+  <div id="result"></div>
+
+  <script>
+    // 👉 Hier kommt deine Gästeliste rein
+    const guests = {
+      "Anna Müller": "Tisch 1",
+      "Peter Schmidt": "Tisch 2",
+      "Laura Becker": "Tisch 3",
+      "Max Mustermann": "Tisch 1",
+      "Julia Wagner": "Tisch 4"
+    };
+
+    function findTable() {
+      const name = document.getElementById("nameInput").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (name in guests) {
+        resultDiv.textContent = `Hallo ${name}, du sitzt an ${guests[name]} 🎉`;
+      } else {
+        resultDiv.textContent = "Dein Name wurde nicht gefunden. Bitte wende dich an das Brautpaar 💌";
+      }
+    }
+  </script>
+</body>
+</html>
